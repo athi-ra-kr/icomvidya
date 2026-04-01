@@ -1,0 +1,240 @@
+{% extends 'studentdashboard.html' %}
+{% block title %}Goods and Service Tax{% endblock %}
+
+{% block content %}
+<style>
+/* -----------------------------
+   GST PAGE BASE
+----------------------------- */
+.gst-wrapper {
+    padding: 20px 30px;
+}
+
+/* -----------------------------
+   NAV BAR
+----------------------------- */
+.nav-bar {
+    display: flex;
+    align-items: center;
+    margin: 12px 30px 20px 30px;
+}
+
+.nav-link {
+    padding: 8px 14px;
+    background-color: #eef2ff;
+    border-radius: 8px;
+    font-weight: 600;
+    color: #1e3a8a;
+    font-size: 15px;
+    text-decoration: none;
+    border: 1px solid #e5e7eb;
+}
+
+.nav-link:hover {
+    background-color: #e0e7ff;
+}
+
+/* -----------------------------
+   TITLE
+----------------------------- */
+.gst-wrapper h3 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 26px;
+}
+
+/* -----------------------------
+   CATEGORY CARD
+----------------------------- */
+.category-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    padding: 22px 28px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #e5e7eb;
+    text-decoration: none;
+    color: #1f2937;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: all 0.25s ease;
+    position: relative;
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* -----------------------------
+   TASK INFO
+----------------------------- */
+.task-info {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.circle-number {
+    width: 46px;
+    height: 46px;
+    background-color: #e0e7ff;
+    color: #1e40af;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.task-details strong {
+    font-size: 17px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.task-details small {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+/* -----------------------------
+   ACTION TEXT (ACTIVE ONLY)
+----------------------------- */
+.task-action {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2563eb;
+}
+
+/* -----------------------------
+   COMING SOON
+----------------------------- */
+.coming-soon {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.coming-soon::after {
+    content: "Coming Soon";
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    background: #f59e0b;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Disable click */
+a.disable-link {
+    pointer-events: none;
+}
+
+/* -----------------------------
+   RESPONSIVE
+----------------------------- */
+@media (max-width: 768px) {
+    .category-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .task-action {
+        align-self: flex-end;
+    }
+}
+</style>
+
+<div class="nav-bar">
+    <a href="/studentdashboard/" class="nav-link">🏠 Home</a>
+</div>
+
+<div class="gst-wrapper">
+    <h3>Goods and Service Tax</h3>
+
+    <a href="/course/">
+        <div class="category-card">
+            <div class="task-info">
+                <div class="circle-number">1</div>
+                <div class="task-details">
+                    <strong>Registration – GSTIN</strong>
+                    <small>25 Learning Tasks</small>
+                </div>
+            </div>
+            <div class="task-action">View Module →</div>
+        </div>
+    </a>
+
+    <a href="#" class="disable-link">
+        <div class="category-card coming-soon">
+            <div class="task-info">
+                <div class="circle-number">2</div>
+                <div class="task-details">
+                    <strong>E-Way Bill (Electronic Waybill)</strong>
+                    <small>13 Learning Tasks</small>
+                </div>
+            </div>
+        </div>
+    </a>
+
+    <a href="/course1/">
+        <div class="category-card">
+            <div class="task-info">
+                <div class="circle-number">3</div>
+                <div class="task-details">
+                    <strong>NIL Return Filing</strong>
+                    <small>6 Learning Tasks</small>
+                </div>
+            </div>
+            <div class="task-action">View Module →</div>
+        </div>
+    </a>
+
+    <a href="/course2/">
+        <div class="category-card">
+            <div class="task-info">
+                <div class="circle-number">4</div>
+                <div class="task-details">
+                    <strong>E-Filing of GSTR-1</strong>
+                    <small>12 Learning Tasks</small>
+                </div>
+            </div>
+            <div class="task-action">View Module →</div>
+        </div>
+    </a>
+
+    <a href="#" class="disable-link">
+        <div class="category-card coming-soon">
+            <div class="task-info">
+                <div class="circle-number">5</div>
+                <div class="task-details">
+                    <strong>E-Filing of GSTR-3B</strong>
+                    <small>14 Learning Tasks</small>
+                </div>
+            </div>
+        </div>
+    </a>
+
+    <a href="#" class="disable-link">
+        <div class="category-card coming-soon">
+            <div class="task-info">
+                <div class="circle-number">6</div>
+                <div class="task-details">
+                    <strong>E-Filing of GSTR CMP-08</strong>
+                    <small>12 Learning Tasks</small>
+                </div>
+            </div>
+        </div>
+    </a>
+</div>
+
+{% endblock %}
